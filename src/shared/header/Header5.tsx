@@ -1,5 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { CONTACT, LINKEDIN_PATH } from "@/content/site";
+
+// LinkedIn button in the header: the blue mark, opens Ali's profile in a new tab.
+function LinkedInButton() {
+    return (
+        <a
+            href={CONTACT.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile (opens in a new tab)"
+            title="LinkedIn"
+            className="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+            style={{ width: 38, height: 38, background: "#0A66C2" }}
+        >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                <path d={LINKEDIN_PATH} />
+            </svg>
+        </a>
+    );
+}
 
 const NAV_LINKS = [
     { to: "/", label: "Home" },
@@ -32,7 +52,7 @@ export default function Header5() {
 
                         {/* Tablet and desktop: links in a row */}
                         <div className="col-md-8 d-none d-md-block">
-                            <div className="at-main-menu d-flex justify-content-end">
+                            <div className="at-main-menu d-flex justify-content-end align-items-center gap-2">
                                 <nav aria-label="Main">
                                     <ul className="mb-0 p-0">
                                         {NAV_LINKS.map((item) => (
@@ -53,11 +73,13 @@ export default function Header5() {
                                         ))}
                                     </ul>
                                 </nav>
+                                <LinkedInButton />
                             </div>
                         </div>
 
                         {/* Phone: menu button */}
-                        <div className="col-6 d-md-none d-flex justify-content-end">
+                        <div className="col-6 d-md-none d-flex justify-content-end align-items-center gap-2">
+                            <LinkedInButton />
                             <button
                                 type="button"
                                 className="btn border rounded-pill px-3 py-1 fw-500 neutral-900"

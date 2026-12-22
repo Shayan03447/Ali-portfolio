@@ -12,11 +12,11 @@ Portfolio website of **Ali Haider**, an AI automation engineer who helps small b
 
 | Page | What it shows |
 |---|---|
-| **Home** (`/`) | Hero, how a project works, selected projects, experience, a call to action, LinkedIn and case studies |
+| **Home** (`/`) | Hero (with a LinkedIn link), how a project works, selected projects, experience, a call to action and case studies |
 | **Portfolio** (`/portfolio-3`) | All projects, with filters (AI Agents, Automation, RAG & MLOps) |
 | **Project pages** (`/portfolio-details-3/:slug`) | The problem, how the system works step by step, what it handles and who it's for |
 | **Case Studies** (`/case-studies`) | Four in-depth write-ups with real figures |
-| **Contact** (`/contact-2`) | A form that emails messages straight to Ali, plus email, phone and LinkedIn |
+| **Contact** (`/contact-2`) | A form that emails messages straight to Ali, plus email and phone |
 
 **Projects:** CallPilot (AI voice agent), MedGuard (healthcare agent with guardrails), AI Support Agent for Social DMs, AI Sales Lead Agent, CloseCoach (AI sales call coach), Email Outreach System, ReproML (MLOps pipeline).
 
@@ -57,10 +57,9 @@ Everything you'd normally want to change is in `src/content/`:
 
 | File | What it controls |
 |---|---|
-| `src/content/site.ts` | Name, role, email, phone and LinkedIn link. They are used across the whole site (header, footer, contact page, contact form) |
+| `src/content/site.ts` | Name, role, email, phone and LinkedIn link. They are used across the whole site (header, hero, footer, contact page, contact form) |
 | `src/content/projects.ts` | Projects on the Portfolio page and their detail pages |
 | `src/content/caseStudies.ts` | Case studies |
-| `src/content/blogPosts.ts` | Blog posts |
 
 **To add a project or case study:** copy an existing entry in `projects.ts` or `caseStudies.ts`, change the text, and put its images in `public/assets/imgs/projects/<name>/` or `public/assets/imgs/case-studies/`. The page appears automatically at `/portfolio-details-3/<slug>` or `/case-studies/<slug>`. Fields you leave out are simply not shown.
 

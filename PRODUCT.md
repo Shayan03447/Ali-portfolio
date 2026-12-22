@@ -26,7 +26,7 @@ Reviewed mostly on a phone in a quick scan. Contact is by form (FormSubmit), ema
 
 ## Capabilities and Constraints
 
-- Content lives in `src/content/*.ts` (projects, case studies, blog posts); contact details in `src/content/site.ts`; the home page is `Home5Page`.
+- Content lives in `src/content/*.ts` (projects, case studies); contact details in `src/content/site.ts`; the home page is `Home5Page`.
 - Experience: CodeAlpha (Generative AI intern, Jul 2026-present), Arch Technologies (ML intern, Jan-Jun 2026). Wording says "since 2026". The internship months and descriptions are placeholders until Ali confirms them.
 - Removed at the owner's request: HARGAP, CiteWise, the Atrium Solutions, AirBridge Devs and Pure Logic roles, and the Atrium and AirBridge reviews.
 - Contact: alijutt62995@gmail.com, +923106132743 (in `src/content/site.ts`).

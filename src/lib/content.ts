@@ -1,15 +1,13 @@
 // Reads site content from the local files in src/content.
 //   Projects      (Portfolio page)    → src/content/projects.ts
 //   Case studies  (Case Studies page) → src/content/caseStudies.ts
-//   Blog posts    (Blog page)         → src/content/blogPosts.ts
 // The functions return Promises so pages can treat them like data loading.
 
-import { BLOG_POSTS } from "@/content/blogPosts";
 import { CASE_STUDIES } from "@/content/caseStudies";
 import { PROJECTS } from "@/content/projects";
 import type { CaseStudy } from "@/content/types";
 
-export type { BlogPost, CaseStudy, GalleryCell, ProcessStep } from "@/content/types";
+export type { CaseStudy, GalleryCell, ProcessStep } from "@/content/types";
 
 /** Which collection a detail page reads from. */
 export type ContentKind = "project" | "case-study";
@@ -20,15 +18,6 @@ const collection = (kind: ContentKind): CaseStudy[] => (kind === "project" ? PRO
 /** Page address for one entry of a collection. */
 export const detailPath = (kind: ContentKind, slug: string) =>
   kind === "project" ? `/portfolio-details-3/${slug}` : `/case-studies/${slug}`;
-
-// ── Blog ──
-export async function getBlogPosts() {
-  return [...BLOG_POSTS].sort(bySortOrder);
-}
-
-export async function getBlogPost(slug: string) {
-  return BLOG_POSTS.find((p) => p.slug === slug) ?? null;
-}
 
 // ── Projects and case studies ──
 // Synchronous versions, for the first render: the content is local, so lists can appear in

@@ -1,28 +1,5 @@
-// Shapes of the content shown on the Portfolio and Blog pages.
-// The data itself lives in caseStudies.ts and blogPosts.ts next to this file.
-
-export interface BlogPost {
-  id: string;
-  slug: string;
-  category: string;
-  category_filter: string;
-  title: string;
-  excerpt: string;
-  author: string;
-  author_avatar: string | null;
-  published_at: string;
-  cover_image: string;
-  hero_image: string | null;
-  intro_heading: string | null;
-  body_html: string | null;
-  gallery_images: { url: string; alt: string }[];
-  tags: string[];
-  prev_slug: string | null;
-  prev_title: string | null;
-  next_slug: string | null;
-  next_title: string | null;
-  sort_order: number;
-}
+// Shapes of the content shown on the Portfolio and Case Studies pages.
+// The data itself lives in projects.ts and caseStudies.ts next to this file.
 
 export interface GalleryCell {
   src: string;

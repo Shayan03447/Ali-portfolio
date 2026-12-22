@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
-import { CONTACT, LINKEDIN_PATH, emailHref, phoneHref } from "@/content/site";
+import { CONTACT, emailHref, phoneHref } from "@/content/site";
 
 // Contact page - Get in touch
 
@@ -51,18 +51,7 @@ const OFFICE_ICON_2 = (
 );
 
 // Social profiles shown under the contact details (e.g. LinkedIn). The list is hidden while empty.
-const SOCIAL_ITEMS: { label: string; href: string; ariaLabel: string; icon: ReactNode }[] = [
-    {
-        label: "LinkedIn",
-        href: CONTACT.linkedin,
-        ariaLabel: "LinkedIn profile (opens in a new tab)",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d={LINKEDIN_PATH} />
-            </svg>
-        ),
-    },
-];
+const SOCIAL_ITEMS: { label: string; href: string; ariaLabel: string; icon: ReactNode }[] = [];
 
 const OFFICES = [
     {

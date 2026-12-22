@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { listCaseStudies } from "@/lib/content";
+import { CONTACT, LINKEDIN_PATH } from "@/content/site";
 // Home 5 Section 1 - Hero
 
 const ARROW_CIRCLE_SVG = (
@@ -105,6 +106,18 @@ export default function Section1() {
                                     <Link to="/contact-2" className="neutral-900 fw-600 text-decoration-underline py-2">
                                         Contact me
                                     </Link>
+                                    <a
+                                        href={CONTACT.linkedin}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="d-inline-flex align-items-center gap-2 neutral-900 fw-600 py-2"
+                                        aria-label="LinkedIn profile (opens in a new tab)"
+                                    >
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+                                            <path d={LINKEDIN_PATH} />
+                                        </svg>
+                                        LinkedIn
+                                    </a>
                                 </div>
                             </div>
                         </div>
