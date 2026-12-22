@@ -69,12 +69,13 @@ export default function Section2() {
                             <div className="col-xxl-4 col-lg-6">
                                 <div className="sec-2-home-5__col p-2 rounded-4 bg-neutral-0">
                                     <div className="sec-2-home-5__card sec-2-home-5__card--hero rounded-4 overflow-hidden rounded-4 p-relative">
-                                        <div className="sec-2-home-5__hero-bg" />
+                                        {/* Illustration of the automation (a DM becomes a booking). It is dark on its own, so
+                                            the template's photo-darkening gradient is not used here. */}
                                         <img
-                                            src="/assets/imgs/pages/img-103.webp"
-                                            alt="Intelligent Systems"
-                                            width={600}
-                                            height={400}
+                                            src="/assets/imgs/pages/automation-hero.webp"
+                                            alt=""
+                                            width={534}
+                                            height={376}
                                             className="sec-2-home-5__hero-img" loading="lazy" />
                                         <div className="sec-2-home-5__hero-overlay p-absolute top-0 left-0 w-100 h-100 d-flex flex-column justify-content-between p-4">
                                             <div className="d-flex justify-content-between align-items-start">
@@ -135,13 +136,13 @@ export default function Section2() {
                                         <div className="d-none d-lg-block" style={{ height: 200 }} />
                                         <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0 d-none d-lg-block">
                                             <img
-                                                src="/assets/imgs/pages/img-104.webp"
+                                                src="/assets/imgs/pages/automation-toasts.webp"
                                                 alt=""
                                                 width={365}
                                                 height={210}
                                                 className="sec-2-home-5__product-img at_fade_anim"
                                                 data-delay=".5"
-                                                style={{ width: "auto", height: "auto" }} loading="lazy" />
+                                                style={{ width: 365, maxWidth: "100%", height: "auto" }} loading="lazy" />
                                         </div>
                                     </div>
                                     <div className="row g-2 mt-1">
@@ -149,13 +150,13 @@ export default function Section2() {
                                             <div className="sec-2-home-5__card sec-2-home-5__card--small sec-2-home-5__card--img rounded-4 h-100 fix">
                                                 <div className="img">
                                                     <img
-                                                        src="/assets/imgs/pages/img-106.webp"
+                                                        src="/assets/imgs/pages/automation-inbox.webp"
                                                         alt=""
                                                         width={242}
                                                         height={248}
                                                         className="sec-2-home-5__thumb-img at_fade_anim"
                                                         data-delay=".5"
-                                                        style={{ width: "auto", height: "auto" }} loading="lazy" />
+                                                        style={{ width: 242, height: "auto" }} loading="lazy" />
                                                 </div>
                                             </div>
                                         </div>
@@ -200,12 +201,12 @@ export default function Section2() {
                                         </div>
                                         <div className="p-absolute bottom-0 end-0">
                                             <img
-                                                src="/assets/imgs/pages/img-105.webp"
+                                                src="/assets/imgs/pages/automation-tools.webp"
                                                 alt=""
                                                 width={447}
                                                 height={103}
                                                 className="at_fade_anim"
-                                                style={{ width: "auto", height: "auto" }} loading="lazy" />
+                                                style={{ width: 447, maxWidth: "100%", height: "auto" }} loading="lazy" />
                                         </div>
                                     </div>
                                 </div>
