@@ -4,7 +4,7 @@ Portfolio website of **Ali Haider**, an AI automation engineer who helps small b
 
 - **LinkedIn:** [ali-haider-86050b25a](https://www.linkedin.com/in/ali-haider-86050b25a/)
 - **Email:** alijutt62995@gmail.com
-- **Live site:** deployed on Vercel (add the link here once it is live)
+- **Live site:** [ali-portfolio-gules.vercel.app](https://ali-portfolio-gules.vercel.app/)
 
 ---
 
@@ -106,8 +106,9 @@ What `vercel.json` does:
 - **Rewrites:** sends every address to `index.html`, so pages like `/case-studies` work when opened or refreshed directly (React Router picks the page in the browser).
 - **Headers:** basic security headers, and long caching for files that never change (scripts, CSS, images).
 
+**If the site moves to a new domain**, update the address in three places so link previews and search engines follow: the `og:url`, `og:image` and `twitter:image` tags in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+
 **After the first deploy:**
-- Change `og:image` in `index.html` to the full address (for example `https://your-domain.vercel.app/og-image.jpg`), so WhatsApp and LinkedIn show the preview image.
 - Send one test message through the live contact form, then click the confirmation link FormSubmit emails to the inbox. Messages only arrive after that one-time activation.
 
 No environment variables or secrets are needed.

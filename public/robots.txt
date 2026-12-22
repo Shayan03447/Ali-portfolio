@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://ali-portfolio-gules.vercel.app/sitemap.xml
