@@ -1,45 +1,120 @@
 # Ali Haider – AI Automation Engineer
 
-Portfolio of Ali Haider, an AI automation engineer working with small businesses and clients worldwide.
+Portfolio website of **Ali Haider**, an AI automation engineer who helps small businesses automate the work that eats their day: answering customer messages, booking appointments, following up on leads and handling repetitive admin, with AI agents and workflows.
 
-I build AI agents and workflow automations that answer customers, book appointments, follow up on leads and take repetitive work off small teams.
+- **LinkedIn:** [ali-haider-86050b25a](https://www.linkedin.com/in/ali-haider-86050b25a/)
+- **Email:** alijutt62995@gmail.com
+- **Live site:** deployed on Vercel (add the link here once it is live)
+
+---
 
 ## What's on the site
 
-- **Portfolio:** AI automation projects, each with a page explaining what it does
-- **Case studies:** four write-ups covering the problem, the approach, the stack and the results:
-  - outbound AI calling automation
-  - an AI influencer matching engine
-  - an e-commerce product data pipeline
-  - an HR automation system
-- **Blog:** notes on RAG, AI agents and automation
-- **Contact:** a form that emails me directly
+| Page | What it shows |
+|---|---|
+| **Home** (`/`) | Hero, how a project works, selected projects, experience, a call to action, LinkedIn and case studies |
+| **Portfolio** (`/portfolio-3`) | All projects, with filters (AI Agents, Automation, RAG & MLOps) |
+| **Project pages** (`/portfolio-details-3/:slug`) | The problem, how the system works step by step, what it handles and who it's for |
+| **Case Studies** (`/case-studies`) | Four in-depth write-ups with real figures |
+| **Contact** (`/contact-2`) | A form that emails messages straight to Ali, plus email, phone and LinkedIn |
 
-## Tech
+**Projects:** CallPilot (AI voice agent), MedGuard (healthcare agent with guardrails), AI Support Agent for Social DMs, AI Sales Lead Agent, CloseCoach (AI sales call coach), Email Outreach System, ReproML (MLOps pipeline).
 
-- React 19, TypeScript and Vite
-- React Router
-- GSAP for the scroll and text animations
-- Bootstrap for the layout grid
+**Case studies:** AI Outbound Calling Automation, AI Influencer Matching Engine, Salla Product Intelligence Pipeline, AI-Powered HR Automation System.
 
-All content (projects, case studies, blog posts) lives in plain TypeScript files in `src/content/`, so there is no database or backend to run.
+---
+
+## Tech stack
+
+- **React 19 + TypeScript**, built with **Vite**
+- **React Router** for the pages
+- **GSAP** for scroll and text animations (turned off for visitors who prefer reduced motion)
+- **Bootstrap** grid for layout
+- **FormSubmit** for the contact form (no backend needed)
+- **Vercel** for hosting
+
+There is no database and no server. All content lives in plain TypeScript files, so the whole site builds into static files.
+
+---
 
 ## Run it locally
 
+You need [Node.js](https://nodejs.org/) 20 or newer.
+
 ```bash
-npm install
-npm run dev      # development server on http://localhost:5173
-npm run build    # production build in dist/
+npm install        # install dependencies (first time only)
+npm run dev        # start the dev server on http://localhost:5173
+npm run build      # production build into dist/
+npm run preview    # preview the production build locally
+npm run lint       # check the code with ESLint
 ```
 
-## Add a case study or project
+---
 
-1. Add an entry to `src/content/caseStudies.ts` or `src/content/projects.ts`, following the existing ones.
-2. Put the card and hero images in `public/assets/imgs/case-studies/`.
-3. Run `npm run build` to check it, then push. The new page appears at `/case-studies/<slug>`.
+## Editing the content
 
-## Contact
+Everything you'd normally want to change is in `src/content/`:
 
-Contact details live in `src/content/site.ts` and appear across the site from there.
+| File | What it controls |
+|---|---|
+| `src/content/site.ts` | Name, role, email, phone and LinkedIn link. They are used across the whole site (header, footer, contact page, contact form) |
+| `src/content/projects.ts` | Projects on the Portfolio page and their detail pages |
+| `src/content/caseStudies.ts` | Case studies |
+| `src/content/blogPosts.ts` | Blog posts |
 
-The visual design is based on a licensed GSAP portfolio template, customised and rebuilt around my own work.
+**To add a project or case study:** copy an existing entry in `projects.ts` or `caseStudies.ts`, change the text, and put its images in `public/assets/imgs/projects/<name>/` or `public/assets/imgs/case-studies/`. The page appears automatically at `/portfolio-details-3/<slug>` or `/case-studies/<slug>`. Fields you leave out are simply not shown.
+
+**Other places with text:**
+- Home page sections: `src/shared/sections/index-5/`
+- Experience timeline: `src/shared/sections/index-5/Section6.tsx`
+- Reviews: `src/shared/sections/index-5/Section7.tsx`. Paste a company's review text into `quote`. Until a review is added, that area shows a "Let's talk" call to action instead.
+- Page titles and the search / share description: `index.html` and the `PageMeta` line in each file in `src/pages/`
+
+---
+
+## Project structure
+
+```
+├── public/               Static files served as-is (images, fonts, CSS, og-image.jpg)
+│   └── assets/imgs/      Portrait (ali/), project and case-study images, logos
+├── src/
+│   ├── content/          All site content (see "Editing the content")
+│   ├── pages/            One file per page
+│   ├── shared/
+│   │   ├── sections/     The sections each page is built from
+│   │   ├── cards/        Project and case-study cards
+│   │   ├── header/       Header and navigation
+│   │   ├── footer/       Footer
+│   │   ├── effects/      GSAP animations
+│   │   └── hooks/        Small reusable React hooks
+│   ├── lib/content.ts    Reads the content files for the pages
+│   └── App.tsx           Routes (which address shows which page)
+├── build/siteCss.ts      Build step that bundles and trims the CSS
+├── vercel.json           Vercel settings (build, routing, headers, caching)
+└── index.html            Page shell, title and link-preview tags
+```
+
+---
+
+## Deploying to Vercel
+
+1. Sign in at [vercel.com](https://vercel.com) with the GitHub account that owns this repository.
+2. **Add New → Project**, import this repository, and click **Deploy**. Vercel detects Vite. The build settings come from `vercel.json`, so nothing needs changing.
+3. After that, **every push to `main` updates the live site automatically**. Pushes to other branches get their own preview links.
+
+What `vercel.json` does:
+- **Build:** runs `npm run build` and publishes the `dist/` folder.
+- **Rewrites:** sends every address to `index.html`, so pages like `/case-studies` work when opened or refreshed directly (React Router picks the page in the browser).
+- **Headers:** basic security headers, and long caching for files that never change (scripts, CSS, images).
+
+**After the first deploy:**
+- Change `og:image` in `index.html` to the full address (for example `https://your-domain.vercel.app/og-image.jpg`), so WhatsApp and LinkedIn show the preview image.
+- Send one test message through the live contact form, then click the confirmation link FormSubmit emails to the inbox. Messages only arrive after that one-time activation.
+
+No environment variables or secrets are needed.
+
+---
+
+## Credits
+
+The visual design is based on a licensed GSAP portfolio template, customised and rebuilt around Ali's work.

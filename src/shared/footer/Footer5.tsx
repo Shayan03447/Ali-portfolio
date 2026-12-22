@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CONTACT, emailHref, phoneHref } from "@/content/site";
+import { CONTACT, LINKEDIN_PATH, emailHref, phoneHref } from "@/content/site";
 // Footer 5 - Ali Haider (light style with grid background)
 
 const QUICK_LINKS_1 = [
@@ -96,10 +96,22 @@ export default function Footer5() {
                                 {DECO_SVG_3}
                             </div>
                         </div>
-                        <div className="col-12 mt-3">
+                        <div className="col-12 mt-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
                             <h4 className="mb-0 fw-medium text-decoration-underline text-break">
                                 <a href={emailHref}>{CONTACT.email}</a>
                             </h4>
+                            <a
+                                href={CONTACT.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="d-inline-flex align-items-center gap-2 fw-600 neutral-900"
+                                aria-label="LinkedIn profile (opens in a new tab)"
+                            >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+                                    <path d={LINKEDIN_PATH} />
+                                </svg>
+                                LinkedIn
+                            </a>
                         </div>
                     </div>
 

@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
-import { CONTACT, emailHref, phoneHref } from "@/content/site";
+import { CONTACT, LINKEDIN_PATH, emailHref, phoneHref } from "@/content/site";
 
 // Contact page - Get in touch
 
@@ -51,7 +51,18 @@ const OFFICE_ICON_2 = (
 );
 
 // Social profiles shown under the contact details (e.g. LinkedIn). The list is hidden while empty.
-const SOCIAL_ITEMS: { label: string; href: string; ariaLabel: string; icon: ReactNode }[] = [];
+const SOCIAL_ITEMS: { label: string; href: string; ariaLabel: string; icon: ReactNode }[] = [
+    {
+        label: "LinkedIn",
+        href: CONTACT.linkedin,
+        ariaLabel: "LinkedIn profile (opens in a new tab)",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d={LINKEDIN_PATH} />
+            </svg>
+        ),
+    },
+];
 
 const OFFICES = [
     {
@@ -195,14 +206,16 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                 {SOCIAL_ITEMS.length > 0 && <ul className="at-social-list list-unstyled d-flex flex-wrap gap-md-4 gap-3 pt-50">
                                     {SOCIAL_ITEMS.map((item, i) => (
                                         <li key={i}>
-                                            <Link
-                                                to={item.href}
+                                            <a
+                                                href={item.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
                                                 className="at-social__link d-flex align-items-center gap-2"
                                                 aria-label={item.ariaLabel}
                                             >
                                                 {item.icon}
                                                 <span className="fw-500">{item.label}</span>
-                                            </Link>
+                                            </a>
                                         </li>
                                     ))}
                                 </ul>}
