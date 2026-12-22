@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta
+      name="description"
+      content="Ali Haider, AI automation engineer. I help small businesses automate customer replies, bookings, lead follow-up and repetitive admin with AI agents and workflows."
+    />
+    <meta name="author" content="Ali Haider" />
+    <title>Ali Haider | AI Automation Engineer</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ali Haider" />
+    <meta property="og:title" content="Ali Haider | AI Automation Engineer" />
+    <meta
+      property="og:description"
+      content="AI automation engineer for small businesses: AI agents that answer customers, book appointments and follow up on leads."
+    />
+    <!-- og:image needs the full site URL for LinkedIn/Facebook: replace with https://<your-domain>/og-image.jpg once the domain is set. -->
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ali Haider, AI automation engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#121212" />
+
+    <!-- DM Sans, self-hosted (variable, weights 100-1000): no extra connections before text paints. -->
+    <link rel="preload" href="/assets/fonts/dm-sans/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        font-style: normal;
+        font-weight: 100 1000;
+        font-display: swap;
+        src: url(/assets/fonts/dm-sans/dm-sans-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "DM Sans";
+        font-style: normal;
+        font-weight: 100 1000;
+        font-display: swap;
+        src: url(/assets/fonts/dm-sans/dm-sans-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
+
+    <!-- Vendor CSS (keep paths identical to HTML build) -->
+    <link rel="stylesheet" href="/assets/css/vendors/carouselTicker.css" />
+    <link rel="stylesheet" href="/assets/css/vendors/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/css/vendors/nice-select.css" />
+    <link rel="stylesheet" href="/assets/css/vendors/magnific-popup.css" />
+    <link rel="stylesheet" href="/assets/css/vendors/odometer.css" />
+    <link rel="stylesheet" href="/assets/css/vendors/spacing.css" />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/sticky-cards.css" />
+
+    <!-- Theme init before paint (inline: no extra request). Light unless the visitor chose dark. -->
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      })();
+    </script>
+  </head>
+  <body class="at-magic-cursor">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

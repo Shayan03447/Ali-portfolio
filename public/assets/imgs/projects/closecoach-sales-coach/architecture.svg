@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">CloseCoach sales call coach architecture</title>
+  <desc id="d">A sales call recording is transcribed with OpenAI Whisper, reviewed by GPT-4o-mini together with the company's sales playbook (objections, packages, qualifying questions and hard rules), validated against a Pydantic schema, and saved as a JSON and Markdown report with a score, objections, missed questions, rule warnings and three improvements, each with a quote from the call.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box   { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .key   { fill:#eef2ff; stroke:#6366f1; stroke-width:1.5; }
+      .db    { fill:#ecfdf5; stroke:#10b981; stroke-width:1.5; }
+      .warn  { fill:#fff7ed; stroke:#f97316; stroke-width:1.5; }
+      .h     { font:600 19px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#0f172a; }
+      .b     { font:400 15px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#334155; }
+      .s     { font:400 13px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#64748b; }
+      .title { font:700 28px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#0f172a; }
+      .line  { stroke:#475569; stroke-width:2; fill:none; }
+      .dash  { stroke:#94a3b8; stroke-width:1.5; stroke-dasharray:5 5; fill:none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <text class="title" x="45" y="62">CloseCoach: AI Sales Call Coach</text>
+  <text class="s" x="45" y="88">One command from a call recording to an evidence-backed coaching report.</text>
+
+  <!-- top row -->
+  <rect class="box" x="45" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="63" y="185">Recording</text>
+  <text class="b" x="63" y="215">sales call audio</text>
+  <text class="b" x="63" y="240">or a transcript file</text>
+  <text class="s" x="63" y="295">one command to run</text>
+
+  <rect class="box" x="282" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="300" y="185">Transcription</text>
+  <text class="b" x="300" y="215">OpenAI Whisper</text>
+  <text class="b" x="300" y="240">speech to text</text>
+  <text class="s" x="300" y="295">transcript saved</text>
+
+  <rect class="key" x="519" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="537" y="185">AI review</text>
+  <text class="b" x="537" y="215">GPT-4o-mini</text>
+  <text class="b" x="537" y="240">low temperature</text>
+  <text class="b" x="537" y="265">scoring rubric</text>
+
+  <rect class="box" x="756" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="774" y="185">Validation</text>
+  <text class="b" x="774" y="215">Pydantic schema</text>
+  <text class="b" x="774" y="240">score 1–10</text>
+  <text class="b" x="774" y="265">exactly 3 fixes</text>
+
+  <rect class="box" x="993" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="1011" y="185">Report</text>
+  <text class="b" x="1011" y="215">JSON + Markdown</text>
+  <text class="b" x="1011" y="240">for rep and manager</text>
+  <text class="s" x="1011" y="295">quotes as evidence</text>
+
+  <path class="line" d="M235,235 H278" marker-end="url(#arrow)"/>
+  <path class="line" d="M472,235 H515" marker-end="url(#arrow)"/>
+  <path class="line" d="M709,235 H752" marker-end="url(#arrow)"/>
+  <path class="line" d="M946,235 H989" marker-end="url(#arrow)"/>
+
+  <!-- bottom row -->
+  <rect class="db" x="282" y="400" width="427" height="140" rx="12"/>
+  <text class="h" x="302" y="437">Sales playbook (Markdown)</text>
+  <text class="b" x="302" y="467">objection library · packages</text>
+  <text class="b" x="302" y="492">qualifying questions · hard rules</text>
+  <text class="b" x="302" y="517">owned and edited by the sales team</text>
+
+  <rect class="warn" x="756" y="400" width="427" height="140" rx="12"/>
+  <text class="h" x="776" y="437">What the report contains</text>
+  <text class="b" x="776" y="467">objections and pain points, with quotes</text>
+  <text class="b" x="776" y="492">missed questions · rule-break warnings</text>
+  <text class="b" x="776" y="517">score, next steps and 3 specific fixes</text>
+
+  <path class="line" d="M614,400 V324" marker-end="url(#arrow)"/>
+  <text class="s" x="624" y="370">loaded into every review</text>
+  <path class="dash" d="M1088,320 V400"/>
+
+  <text class="s" x="45" y="595">Python · OpenAI Whisper · GPT-4o-mini · LangChain · Pydantic structured output · Markdown knowledge base</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">CallPilot voice agent architecture</title>
+  <desc id="d">A caller's audio arrives from a Twilio phone call or a local microphone over a FastAPI WebSocket, is buffered, transcribed by Whisper, handled by a GPT agent with tool calling, and spoken back with ElevenLabs on the same call. The agent's tools book Google Calendar appointments, qualify leads, look up inventory, send WhatsApp follow-ups and hand off to a human. Calls, leads, appointments and inventory are stored in PostgreSQL.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box   { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .key   { fill:#eef2ff; stroke:#6366f1; stroke-width:1.5; }
+      .db    { fill:#ecfdf5; stroke:#10b981; stroke-width:1.5; }
+      .h     { font:600 19px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#0f172a; }
+      .b     { font:400 15px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#334155; }
+      .s     { font:400 13px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#64748b; }
+      .title { font:700 28px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#0f172a; }
+      .line  { stroke:#475569; stroke-width:2; fill:none; }
+      .dash  { stroke:#94a3b8; stroke-width:1.5; stroke-dasharray:5 5; fill:none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <text class="title" x="45" y="62">CallPilot: AI Voice Agent</text>
+  <text class="s" x="45" y="88">One async pipeline per call. Every outside service sits behind its own adapter.</text>
+
+  <!-- reply loop -->
+  <path class="line" d="M1088,150 V122 H140 V146" marker-end="url(#arrow)"/>
+  <text class="s" x="500" y="114">spoken reply returned on the same call</text>
+
+  <!-- top row -->
+  <rect class="box" x="45" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="63" y="185">Caller</text>
+  <text class="b" x="63" y="215">Twilio phone call</text>
+  <text class="b" x="63" y="240">or local mic client</text>
+  <text class="s" x="63" y="295">inbound business call</text>
+
+  <rect class="box" x="282" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="300" y="185">Audio stream</text>
+  <text class="b" x="300" y="215">FastAPI WebSocket</text>
+  <text class="b" x="300" y="240">16 kHz PCM chunks</text>
+  <text class="b" x="300" y="265">buffered, then flushed</text>
+
+  <rect class="box" x="519" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="537" y="185">Speech to text</text>
+  <text class="b" x="537" y="215">OpenAI Whisper</text>
+  <text class="b" x="537" y="240">live transcription</text>
+  <text class="s" x="537" y="295">Deepgram swappable</text>
+
+  <rect class="key" x="756" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="774" y="185">AI agent</text>
+  <text class="b" x="774" y="215">GPT + tool calls</text>
+  <text class="b" x="774" y="240">conversation state</text>
+  <text class="b" x="774" y="265">business prompts</text>
+
+  <rect class="box" x="993" y="150" width="190" height="170" rx="12"/>
+  <text class="h" x="1011" y="185">Voice reply</text>
+  <text class="b" x="1011" y="215">ElevenLabs TTS</text>
+  <text class="b" x="1011" y="240">streamed back</text>
+  <text class="s" x="1011" y="295">Twilio media stream</text>
+
+  <path class="line" d="M235,235 H278" marker-end="url(#arrow)"/>
+  <path class="line" d="M472,235 H515" marker-end="url(#arrow)"/>
+  <path class="line" d="M709,235 H752" marker-end="url(#arrow)"/>
+  <path class="line" d="M946,235 H989" marker-end="url(#arrow)"/>
+
+  <!-- bottom row -->
+  <rect class="db" x="282" y="400" width="427" height="140" rx="12"/>
+  <text class="h" x="302" y="437">PostgreSQL</text>
+  <text class="b" x="302" y="467">calls · leads · appointments · inventory</text>
+  <text class="b" x="302" y="492">async SQLAlchemy + asyncpg</text>
+  <text class="b" x="302" y="517">Alembic migrations</text>
+
+  <rect class="box" x="756" y="400" width="427" height="140" rx="12"/>
+  <text class="h" x="776" y="437">Agent tools</text>
+  <text class="b" x="776" y="467">Google Calendar: availability and booking</text>
+  <text class="b" x="776" y="492">lead qualification · inventory lookup</text>
+  <text class="b" x="776" y="517">WhatsApp follow-up · human handoff</text>
+
+  <path class="line" d="M851,320 V396" marker-end="url(#arrow)"/>
+  <path class="dash" d="M790,320 V360 H495 V400"/>
+
+  <text class="s" x="45" y="595">Python · FastAPI · WebSockets · OpenAI Whisper + GPT · ElevenLabs · Twilio · Google Calendar · WhatsApp · PostgreSQL</text>
+</svg>
