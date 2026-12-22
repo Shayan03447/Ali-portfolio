@@ -12,7 +12,7 @@ One audience (set 2026-12-22): **small business owners and real clients** decidi
 
 ## Product Purpose
 
-Portfolio of Ali Haider, AI Automation Engineer (currently at Pure Logic), working remotely with businesses worldwide. It exists to win client projects. Success: a business owner understands within seconds what Ali can automate for them, sees real examples, and gets in touch.
+Portfolio of Ali Haider, AI Automation Engineer, working remotely with businesses worldwide. It exists to win client projects. Success: a business owner understands within seconds what Ali can automate for them, sees real examples, and gets in touch.
 
 ## Positioning
 
@@ -27,10 +27,10 @@ Reviewed mostly on a phone in a quick scan. Contact is by form (FormSubmit), ema
 ## Capabilities and Constraints
 
 - Content lives in `src/content/*.ts` (projects, case studies, blog posts); contact details in `src/content/site.ts`; the home page is `Home5Page`.
-- Experience: Pure Logic (AI Automation Engineer, present), CodeAlpha (Generative AI intern, Jul-Dec 2026), Arch Technologies (ML intern, Jan-Jun 2026). Wording says "since 2026". The internship months and descriptions are placeholders until Ali confirms them.
-- Removed at the owner's request: HARGAP, CiteWise, the Atrium Solutions and AirBridge Devs roles and their reviews.
+- Experience: CodeAlpha (Generative AI intern, Jul 2026-present), Arch Technologies (ML intern, Jan-Jun 2026). Wording says "since 2026". The internship months and descriptions are placeholders until Ali confirms them.
+- Removed at the owner's request: HARGAP, CiteWise, the Atrium Solutions, AirBridge Devs and Pure Logic roles, and the Atrium and AirBridge reviews.
 - Contact: alijutt62995@gmail.com, +923106132743 (in `src/content/site.ts`).
-- **Pending from Ali (do not invent):** his own internship reviews from Arch Technologies and CodeAlpha, Pure Logic start date, LinkedIn link.
+- **Pending from Ali (do not invent):** his own internship reviews from Arch Technologies and CodeAlpha, LinkedIn link.
 - **Unverified claims, not to be strengthened:** "5 AI systems built and shipped", Outbound calling 80%, Salla 10+ hours, HR system built.
 
 ## Brand Commitments

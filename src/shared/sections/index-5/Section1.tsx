@@ -87,8 +87,8 @@ export default function Section1() {
                                 <p className="fz-lg neutral-900 fw-600">
                                     I help small businesses automate the work that eats their day: answering customer messages, booking appointments, following up on leads and handling repetitive admin, with AI agents and workflows built around how you already work.
                                 </p>
-                                {/* Proof line: the case-study count is read from the content, the 3 companies are the roles in the timeline. */}
-                                <p className="neutral-500 fw-500 mb-30">{listCaseStudies().length} case studies · 3 companies since 2026</p>
+                                {/* Proof line: the case-study count is read from the content, the 2 companies are the roles in the timeline. */}
+                                <p className="neutral-500 fw-500 mb-30">{listCaseStudies().length} case studies · 2 companies since 2026</p>
                                 <div className="d-flex flex-wrap align-items-center gap-3">
                                     {/* No scroll fade here: this button is on the first screen and must never wait to appear. */}
                                     <div className="at-btn-group at-btn-group-transparent">

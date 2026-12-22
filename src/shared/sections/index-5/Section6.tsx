@@ -29,13 +29,7 @@ const PLUS_ICON = (
 
 const JOURNEY_ITEMS = [
     {
-        date: "Present",
-        title: "AI Automation Engineer",
-        company: "Pure Logic",
-        desc: "Builds AI automations for business clients: AI agents that answer customers, follow up on leads and take repetitive work off their teams.",
-    },
-    {
-        date: "July 2026 – December 2026",
+        date: "July 2026 – Present",
         title: "Generative AI Intern",
         company: "CodeAlpha",
         desc: "Engineered an end-to-end RAG pipeline for document Q&A (LangChain, Hugging Face), with a Streamlit upload interface and Docker deployment.",

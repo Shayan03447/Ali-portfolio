@@ -7,15 +7,11 @@ I build AI agents and workflow automations that answer customers, book appointme
 ## What's on the site
 
 - **Portfolio:** AI automation projects, each with a page explaining what it does
-- **Case studies:** nine write-ups covering the problem, the approach, the stack and the results, including:
-  - a multi-salon AI booking assistant
-  - an influencer matching engine
-  - an LLM cost optimization framework
-  - outbound AI calling
+- **Case studies:** four write-ups covering the problem, the approach, the stack and the results:
+  - outbound AI calling automation
+  - an AI influencer matching engine
+  - an e-commerce product data pipeline
   - an HR automation system
-  - a RAG research explorer
-  - an e-commerce scraper
-  - a facial emotion recognition model
 - **Blog:** notes on RAG, AI agents and automation
 - **Contact:** a form that emails me directly
 
