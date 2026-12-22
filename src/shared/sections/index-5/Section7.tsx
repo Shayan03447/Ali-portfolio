@@ -98,22 +98,11 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
 export default function Section7() {
     // Until real reviews are added, the section is a call to action instead of an empty grid.
     const hasReviews = TESTIMONIALS.length > 0;
-    const label = hasReviews ? "Testimonials" : "Let's talk";
     return (
         <section className="home-5-section-7 p-relative pt-120 pb-100 bg-neutral-50">
             <div className="container">
                 <div className="row align-items-end g-4">
                     <div className="col-xxl-5">
-                        <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">{label}</span>
-                                <span className="text-2">{label}</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
                         <h2 className="reveal-text mb-0">
                             <RevealText>{hasReviews ? "What clients and partners say" : "Got a task your team repeats every day?"}</RevealText>
                         </h2>

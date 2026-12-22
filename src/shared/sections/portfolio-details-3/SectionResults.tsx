@@ -11,20 +11,21 @@ export default function SectionResults() {
     return (
         <section className="sec-results-portfolio-details-3 pt-100 pb-100">
             <div className="container">
-                <div className="row mb-50">
+                {/* The label is the section heading only when there is no headline of its own. */}
+                {!cs.results_heading && <div className="row mb-50">
                     <div className="col-12">
                         <div className="sec-3-portfolio-details-3__eyebrow d-flex align-items-center gap-2 at_fade_anim" data-fade-from="left" data-delay=".05">
                             <span className="sec-3-portfolio-details-3__plus" aria-hidden="true"></span>
                             <h2 className="h6 fw-600 mb-0">{cs.results_label ?? "Results"}</h2>
                         </div>
                     </div>
-                </div>
+                </div>}
 
                 {(cs.results_heading || cs.results_paragraph) && (
                     <div className="row g-4 mb-50">
                         <div className="col-lg-5">
                             {cs.results_heading && (
-                                <h3 className="fz-font-3xl fw-500 neutral-950 mb-0">{cs.results_heading}</h3>
+                                <h2 className="fz-font-3xl fw-500 neutral-950 mb-0">{cs.results_heading}</h2>
                             )}
                         </div>
                         <div className="col-lg-7">

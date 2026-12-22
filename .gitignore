@@ -6,3 +6,7 @@ dist/
 *.log
 .DS_Store
 .vite/
+
+# Impeccable design-review working files (screenshots, motion captures)
+.impeccable/review/
+.impeccable/shots-pages/

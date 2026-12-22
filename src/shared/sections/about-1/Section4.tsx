@@ -136,16 +136,6 @@ export default function Section4({ classList = "" }: { classList?: string }) {
             <div className="container">
                 <div className="row g-4 align-items-end mb-50">
                     <div className="col-lg-6">
-                        <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">contact</span>
-                                <span className="text-2">contact</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
                         <h1 className="alt-section-title fz-ds-1 lh-1 fw-500 mb-30 reveal-text mb-0">
                             <RevealText>Get in touch</RevealText>
                         </h1>

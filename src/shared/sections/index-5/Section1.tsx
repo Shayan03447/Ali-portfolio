@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { listCaseStudies } from "@/lib/content";
+import { listCaseStudies, listProjects } from "@/lib/content";
+import HeroDemo from "@/shared/sections/index-5/HeroDemo";
 import { CONTACT, LINKEDIN_PATH } from "@/content/site";
 // Home 5 Section 1 - Hero
 
@@ -53,24 +54,20 @@ export default function Section1() {
                 <div className="sec-1-home-5 bg-cover mt-30 pb-lg-0 pb-4">
                     <div className="container">
                         <div className="row align-items-center">
-                            <div className="col-lg-3 mx-lg-auto col-md-6 pb-100 z-index-2">
-                                <p className="fz-18 neutral-900 fw-600 mb-40">
+                            {/* Left (desktop) / second (phone): the pitch line and the live example. */}
+                            <div className="hero-left col-lg-3 mx-lg-auto col-md-6 pt-4 pt-md-0 z-index-2 order-2 order-lg-1">
+                                <p className="fz-18 neutral-900 fw-600 mb-30 d-none d-lg-block">
                                     Tell me where your team loses time. I build the AI automation that takes it off their hands, and keep it running after launch.
                                 </p>
-                                <img
-                                    src="/assets/imgs/pages/img-102.webp"
-                                    alt=""
-                                    width={214}
-                                    height={138}
-                                    // Space is reserved up front (aspect-ratio) so the text beside it does not jump when it loads.
-                                    style={{ width: 214, maxWidth: "100%", height: "auto", aspectRatio: "214 / 138" }}
-                                    fetchPriority="high" />
+                                <HeroDemo />
                             </div>
 
-                            {/* Portrait between the two text columns. On smaller screens it moves below both. */}
-                            <div className="col-lg-4 mx-lg-auto align-self-end order-last order-lg-0 text-center pt-4 pt-lg-0">
+                            {/* Portrait between the two text columns; on smaller screens it closes the hero. */}
+                            <div className="col-lg-4 mx-lg-auto align-self-end order-3 order-lg-2 text-center pt-4 pt-lg-0">
                                 <img
                                     src="/assets/imgs/ali/ali-hero.webp"
+                                    srcSet="/assets/imgs/ali/ali-hero-600.webp 600w, /assets/imgs/ali/ali-hero.webp 900w"
+                                    sizes="(min-width: 992px) 440px, min(440px, 90vw)"
                                     alt="Ali Haider"
                                     width={900}
                                     height={935}
@@ -79,7 +76,8 @@ export default function Section1() {
                                     fetchPriority="high" />
                             </div>
 
-                            <div className="col-lg-3 col-md-6 mx-lg-auto z-index-2">
+                            {/* Name, role and pitch: first on every screen size. */}
+                            <div className="col-lg-3 col-md-6 mx-lg-auto z-index-2 order-1 order-lg-3">
                                 <div className="icon mb-30">{DIAMOND_ICON}</div>
                                 {/* The page's main heading; the h4 class keeps its original size. */}
                                 <h1 className="h4 fw-bold mb-1">I&apos;m Ali Haider</h1>
@@ -88,21 +86,22 @@ export default function Section1() {
                                 <p className="fz-lg neutral-900 fw-600">
                                     I help small businesses automate the work that eats their day: answering customer messages, booking appointments, following up on leads and handling repetitive admin, with AI agents and workflows built around how you already work.
                                 </p>
-                                {/* Proof line: the case-study count is read from the content, the 2 companies are the roles in the timeline. */}
-                                <p className="neutral-500 fw-500 mb-30">{listCaseStudies().length} case studies · 2 companies since 2026</p>
-                                <div className="d-flex flex-wrap align-items-center gap-3">
-                                    {/* No scroll fade here: this button is on the first screen and must never wait to appear. */}
+                                {/* Proof line: both counts are read from the content files. */}
+                                <p className="neutral-500 fw-500 mb-30">{listProjects().length} projects · {listCaseStudies().length} case studies</p>
+                                {/* No scroll fade here: these are on the first screen and must never wait to appear. */}
+                                <div className="d-flex flex-column align-items-start gap-3">
                                     <div className="at-btn-group at-btn-group-transparent">
                                         <Link className="at-btn-circle" to="/portfolio-3" tabIndex={-1} aria-hidden="true">
                                             {ARROW_CIRCLE_SVG}
                                         </Link>
                                         <Link className="at-btn z-index-1" to="/portfolio-3">
-                                            View latest Projects
+                                            See my work
                                         </Link>
                                         <Link className="at-btn-circle" to="/portfolio-3" tabIndex={-1} aria-hidden="true">
                                             {ARROW_CIRCLE_SVG}
                                         </Link>
                                     </div>
+                                    <div className="d-flex flex-wrap align-items-center column-gap-4 row-gap-2">
                                     <Link to="/contact-2" className="neutral-900 fw-600 text-decoration-underline py-2">
                                         Contact me
                                     </Link>
@@ -118,6 +117,7 @@ export default function Section1() {
                                         </svg>
                                         LinkedIn
                                     </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>

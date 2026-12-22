@@ -34,6 +34,13 @@ export default function SmoothScrollEffect() {
     let resizeHandler: (() => void) | null = null;
 
     const init = async () => {
+      // Smooth scrolling is for mouse and trackpad only: phones and tablets keep native scrolling,
+      // which is smoother there and costs nothing. With no footer reveal on this site either,
+      // touch devices skip loading GSAP here entirely.
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const hasFooterReveal = !!document.querySelector(".footer-fixed-bottom");
+      if ((reduced || !finePointer) && !hasFooterReveal) return;
+
       const gsap = (await import("gsap")).default;
       const ScrollTrigger = (await import("gsap/ScrollTrigger")).default;
       gsap.registerPlugin(ScrollTrigger);
@@ -66,7 +73,7 @@ export default function SmoothScrollEffect() {
       if (!mounted) return;
 
       // ScrollSmoother — let any plugin error surface in console for diagnostics.
-      if (smoothWrapper && smoothContent && !reduced) {
+      if (smoothWrapper && smoothContent && !reduced && finePointer) {
         const ScrollSmootherMod = await import("gsap/ScrollSmoother");
         const ScrollSmoother = ScrollSmootherMod.default as unknown as {
           create: (opts: object) => ScrollSmootherInstance;

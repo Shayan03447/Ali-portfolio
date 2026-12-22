@@ -2153,7 +2153,8 @@ input[type=color] {
 
 @media only screen and (min-width: 1200px) and (max-width: 1399px), only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .pt-150 {
-    padding-top: 100px;
+    /* 128px: room for the header, which overlays the page (about 76-86px tall). */
+    padding-top: 128px;
   }
 }
 
@@ -2165,7 +2166,8 @@ input[type=color] {
 
 @media only screen and (min-width: 1200px) and (max-width: 1399px), only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .pt-140 {
-    padding-top: 100px;
+    /* 128px: room for the header, which overlays the page (about 76-86px tall). */
+    padding-top: 128px;
   }
 }
 
@@ -33061,7 +33063,7 @@ h2.card_case__studies-title {
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .sec-1-portfolio-details-3 {
-    padding-top: 100px;
+    padding-top: 128px; /* clears the overlaid header */
     padding-bottom: 80px;
   }
   .sec-1-portfolio-details-3__portrait {
@@ -33074,7 +33076,7 @@ h2.card_case__studies-title {
 }
 @media only screen and (min-width: 576px) and (max-width: 767px) {
   .sec-1-portfolio-details-3 {
-    padding-top: 90px;
+    padding-top: 128px; /* clears the overlaid header */
     padding-bottom: 70px;
   }
   .sec-1-portfolio-details-3__portrait {
@@ -33087,7 +33089,7 @@ h2.card_case__studies-title {
 }
 @media (max-width: 574.98px) {
   .sec-1-portfolio-details-3 {
-    padding-top: 80px;
+    padding-top: 128px; /* clears the overlaid header */
     padding-bottom: 60px;
   }
   .sec-1-portfolio-details-3__title {
@@ -37449,4 +37451,150 @@ footer a:hover,
 .common-underline:hover,
 a.text-decoration-underline:hover {
   color: var(--pro-accent);
+}
+
+/* ── Hero demo ─────────────────────────────────────────────────────────────
+   The hero's one authored moment: an after-hours DM answered and booked by the AI agent, played
+   once on load. Each step rises into place in sequence; the typing dots and the reply share one
+   grid cell, so the card never changes size (no layout shift). Reduced motion: finished state. */
+.hero-demo {
+  margin: 0;
+  max-width: 320px;
+  padding: 16px;
+  background: var(--at-neutral-0, #fff);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hero-demo__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  font-size: 12px;
+  color: var(--at-neutral-500, #6b6b6b);
+}
+.hero-demo__channel {
+  font-weight: 600;
+  color: var(--at-neutral-900, #1a1a1a);
+}
+.hero-demo__time {
+  font-variant-numeric: tabular-nums;
+}
+.hero-demo__msg {
+  width: fit-content;
+  max-width: 86%;
+  margin: 8px 0 0;
+  padding: 9px 13px;
+  border-radius: 16px;
+  font-weight: 500;
+}
+.hero-demo__msg--in {
+  background: #efefec;
+  color: var(--at-neutral-900, #1a1a1a);
+  border-bottom-left-radius: 6px;
+}
+.hero-demo__msg--out {
+  margin-left: auto;
+  background: #151515;
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.hero-demo__slot {
+  display: grid;
+}
+.hero-demo__slot > * {
+  grid-area: 1 / 1;
+}
+.hero-demo__typing {
+  align-self: start;
+  justify-self: end;
+  margin-top: 8px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 16px 16px 6px 16px;
+  background: #151515;
+  opacity: 0;
+}
+.hero-demo__typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.45;
+}
+.hero-demo__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: #e7f4ec;
+  color: #14613d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@keyframes hero-demo-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+/* Typing pill: in, then held fully opaque until the reply has arrived on top of it, then a fast
+   fade (last 10% = 100 ms), so the slot never empties between the two. */
+@keyframes hero-demo-typing {
+  0% { opacity: 0; transform: translateY(6px); }
+  12%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+/* The reply grows from its top-right corner, the same corner as the pill under it, so the pill
+   never peeks out above or beside it during the handoff. */
+@keyframes hero-demo-swap {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-demo-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+/* Armed by script (motion allowed): steps wait hidden until the card is in view, then play. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-demo.is-armed:not(.is-playing) :is(.hero-demo__step-1, .hero-demo__step-2, .hero-demo__step-3, .hero-demo__step-4) {
+    opacity: 0;
+  }
+  .hero-demo.is-playing :is(.hero-demo__step-1, .hero-demo__step-2, .hero-demo__step-3, .hero-demo__step-4) {
+    animation: hero-demo-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-demo.is-playing .hero-demo__step-1 { animation-delay: 0.1s; }
+  .hero-demo.is-playing .hero-demo__typing { animation: hero-demo-typing 1s ease-out 0.6s backwards; }
+  .hero-demo.is-playing .hero-demo__typing i { animation: hero-demo-dot 0.55s ease-in-out 0.72s 1; }
+  .hero-demo.is-playing .hero-demo__typing i:nth-child(2) { animation-delay: 0.84s; }
+  .hero-demo.is-playing .hero-demo__typing i:nth-child(3) { animation-delay: 0.96s; }
+  .hero-demo.is-playing .hero-demo__step-2 {
+    transform-origin: top right;
+    animation-name: hero-demo-swap;
+    animation-duration: 0.35s;
+    animation-delay: 1.4s;
+  }
+  .hero-demo.is-playing .hero-demo__step-3 { animation-delay: 2.15s; }
+  .hero-demo.is-playing .hero-demo__step-4 { animation-delay: 2.8s; animation-duration: 0.6s; }
+}
+@media (min-width: 992px) {
+  .hero-left { padding-bottom: 100px; }
+}
+
+/* Header overlays the page in every mode (pages already reserve its height with top padding).
+   In the flow, it pushed the content down until desktop smooth scrolling started and lifted the
+   content under it, a visible 86 px jump on load; phones and reduced motion sat 86 px lower. */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
 }

@@ -70,9 +70,9 @@ export default function Section1() {
                     </div>
                     <div className="col-xxl-3 col-lg-5 ms-lg-auto">
                         <p className="h6 as-heading fw-500 fz-font-lg text-lg-end mb-0">
-                            <a href={emailHref}>{CONTACT.email}</a>
-                            <br />
-                            <a href={phoneHref}>{CONTACT.phone}</a>
+                            {/* One block per line: the template hides <br> on phones, which glued them together. */}
+                            <a className="d-block" href={emailHref}>{CONTACT.email}</a>
+                            <a className="d-block" href={phoneHref}>{CONTACT.phone}</a>
                         </p>
                     </div>
                     <div className="col-12">

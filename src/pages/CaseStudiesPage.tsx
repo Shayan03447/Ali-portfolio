@@ -36,9 +36,6 @@ function CaseStudyCard({ cs, index }: { cs: CaseStudy; index: number }) {
                 </Link>
             </div>
             <div className="col-lg-6">
-                {cs.eyebrow && (
-                    <span className="d-block fz-font-label text-uppercase fw-600 neutral-500 mb-20">{cs.eyebrow}</span>
-                )}
                 <h2 className="fz-font-3xl fw-500 neutral-950 mb-20">
                     <Link to={href}>{cs.title}</Link>
                 </h2>
@@ -80,7 +77,6 @@ export default function CaseStudiesPage() {
                 <div className="container">
                     <div className="row g-4 align-items-end mb-60">
                         <div className="col-lg-8">
-                            <span className="d-block fz-font-label text-uppercase fw-600 neutral-500 mb-20">Case studies</span>
                             <h1 className="fz-ds-1 fw-500 mb-30">How I solve real problems</h1>
                             <p className="fz-font-lg neutral-900 mb-0">
                                 In-depth stories of AI systems I&apos;ve analysed, designed and built: the problem,

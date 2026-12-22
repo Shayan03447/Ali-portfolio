@@ -38,7 +38,7 @@ export default function Header5() {
     }, [pathname]);
 
     return (
-        <header>
+        <header className="site-header">
             <div className="container-1136 at-header-spacing bg-neutral-0 rounded-4 mt-3 border-100 mx-xxl-auto mx-lg-3 mx-2 p-relative z-index-10">
                 <div className="container">
                     <div className="row align-items-center">

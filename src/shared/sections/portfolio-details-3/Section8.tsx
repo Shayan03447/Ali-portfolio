@@ -24,19 +24,11 @@ export default function Section8() {
     return (
         <section className="sec-8-portfolio-details-3 overflow-hidden pt-100 pb-150">
             <div className="container">
-                <div className="row mb-30">
-                    <div className="col-12">
-                        <div className="sec-8-portfolio-details-3__eyebrow d-flex align-items-center gap-2 at_fade_anim" data-fade-from="left" data-delay=".05">
-                            <span className="sec-8-portfolio-details-3__plus" aria-hidden="true"></span>
-                            <h2 className="h6 fw-600 mb-0">{kind === "case-study" ? "More case studies" : "Related projects"}</h2>
-                        </div>
-                    </div>
-                </div>
                 <div className="row mb-60">
                     <div className="col-lg-8">
-                        <p className="sec-8-portfolio-details-3__title fz-font-3xl fw-500 neutral-950 mb-0 at_fade_anim" data-fade-from="bottom" data-delay=".15">
-                            More of my work
-                        </p>
+                        <h2 className="sec-8-portfolio-details-3__title fz-font-3xl fw-500 neutral-950 mb-0 at_fade_anim" data-fade-from="bottom" data-delay=".15">
+                            {kind === "case-study" ? "More case studies" : "More of my work"}
+                        </h2>
                     </div>
                 </div>
                 <div className="row g-4 g-lg-5">
